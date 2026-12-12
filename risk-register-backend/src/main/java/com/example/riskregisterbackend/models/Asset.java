@@ -27,6 +27,7 @@ public class Asset {
 
     }
 
+    // getters and setters for assetId and assetName
     public int getAssetId() {
         return assetId;
     }
