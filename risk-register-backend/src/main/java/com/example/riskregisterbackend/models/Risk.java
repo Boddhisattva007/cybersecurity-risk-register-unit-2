@@ -1,19 +1,16 @@
 package com.example.riskregisterbackend.models;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+@Entity
 public class Risk {
 
+    // fields/columns:
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
-    // fields/columns:
     @Column(name="risk_id")
     private int riskId;
-    @Column(name="asset_id")
+    @ManyToOne(fetch=FetchType.LAZY)
     private Asset asset;
     @Column(name="threat")
     private String threat;
@@ -33,6 +30,9 @@ public class Risk {
     private String riskOwner;
 
     // default Risk constructor:
+    public Risk () {};
+
+    // constructor with parameters:
     public Risk(Asset asset, String threat, String vulnerability, String description,
                 int likelihood, int impact, String mitigation, String status, String riskOwner) {
         this.asset = asset;
@@ -129,14 +129,3 @@ public class Risk {
         this.riskOwner = riskOwner;
     }
 }
-
-
-asset: risk.asset,
-threat: risk.threat,
-vulnerability: risk.vulnerability,
-description: risk.description,
-likelihood: risk.likelihood,
-impact: risk.impact,
-mitigation: risk.mitigation,
-status: risk.status,
-owner: risk.owner
