@@ -11,6 +11,9 @@ function RiskRegister() {
     // UNIT 2 CODE - replaced the mockDataArray with an empty array:
     const [risks, setRisks] = useState([]);
 
+    // UNIT 2 CODE - stores assetes received from the backend:
+    const [assets, setAssets] = useState([]);
+
     // UNIT 2 CODE - MySQL will evenually be responsible for this:
     const [riskNumber, setRiskNumber] = useState(1);
 
@@ -35,14 +38,26 @@ function RiskRegister() {
             };
         });
 
-        // updates react state
+        // updates react state with risks from backend
         setRisks(formattedRisks);
 
     }
+
+    // UNIT 2 CODE - Get Assets from backend:
+    async function getAssets() {
+        let response = await fetch ('http://localhost:8080/assets');
+        let retreivedAssets = await response.json();
+
+        // updates react state with assets from backend
+        setAssets(retreivedAssets);
+
+    }
     
-    // UNIT 2 CODE - retreives risk records
+    // UNIT 2 CODE - retreives risk and asset records
     useEffect(() => {
         getRisks();
+        getAssets();
+
     }, []);
 
     // Function to add a new risk object using the spread operator by updating the 
