@@ -20,6 +20,14 @@ function RiskRegister() {
     // Sets the currently selected status filter to "All" as the default state.
     const [statusFilter, setStatusFilter] = useState("All");
 
+    // UNIT 2 CODE - Get Risks from backend:
+    async function getRisks() {
+        let response = await fetch ('http://localhost:8080/risks');
+        let retrievedRisks = await response.json();
+        console.log(retrievedRisks);
+
+    }
+
     // Function to add a new risk object using the spread operator by updating the 
     // React state with a new array, with the new risk added at the end.
     function addRisk(newRisk) {
@@ -105,6 +113,8 @@ function RiskRegister() {
         <section>
 
             <h1 className="risk-reg-heading">Risk Register</h1>
+
+            <button onClick={getRisks}>Test API</button>
 
             {/* Passes down addRisk function to the RiskForm Child Component. */}
             <RiskForm addRisk={addRisk} riskNumber={riskNumber}/>
