@@ -24,7 +24,19 @@ function RiskRegister() {
     async function getRisks() {
         let response = await fetch ('http://localhost:8080/risks');
         let retrievedRisks = await response.json();
-        console.log(retrievedRisks);
+        
+        // formats backend risks to the front end risk data structure
+        let formattedRisks = retrievedRisks.map((risk) => {
+            return {
+                ...risk,
+                assetId: risk.asset.assetId,
+                asset: risk.asset.assetName,
+                owner: risk.riskOwner
+            };
+        });
+
+        // updates react state
+        setRisks(formattedRisks);
 
     }
 
@@ -113,8 +125,6 @@ function RiskRegister() {
         <section>
 
             <h1 className="risk-reg-heading">Risk Register</h1>
-
-            <button onClick={getRisks}>Test API</button>
 
             {/* Passes down addRisk function to the RiskForm Child Component. */}
             <RiskForm addRisk={addRisk} riskNumber={riskNumber}/>
