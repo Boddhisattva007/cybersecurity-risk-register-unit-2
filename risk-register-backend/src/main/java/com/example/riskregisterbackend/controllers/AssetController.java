@@ -19,9 +19,11 @@ public class AssetController {
         this.assetRepository = assetRepository;
     }
 
-    // Get all assets
+    // Get all assets:
     @GetMapping("/assets")
     public List<Asset> getAssets(){
         return assetRepository.findAll();
     }
+
+    // Get asset:
 }
