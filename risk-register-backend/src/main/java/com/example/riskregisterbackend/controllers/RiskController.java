@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173") // Note: Necessary to resolve CORS error and allows for cross-origin requests from the local React development server.
 public class RiskController {
 
     // Risk repository:

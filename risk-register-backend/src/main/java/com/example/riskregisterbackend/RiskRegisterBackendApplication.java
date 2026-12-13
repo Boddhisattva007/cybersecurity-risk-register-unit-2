@@ -10,4 +10,6 @@ public class RiskRegisterBackendApplication {
         SpringApplication.run(RiskRegisterBackendApplication.class, args);
     }
 
+
+
 }
