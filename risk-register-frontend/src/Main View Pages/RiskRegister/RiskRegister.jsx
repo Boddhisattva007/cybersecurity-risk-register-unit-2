@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
 import RiskForm from "../../components/RiskForm/RiskForm.jsx";
 import RiskList from "../../components/RiskList/RiskList.jsx";
 import RiskSummary from "../../components/RiskSummary/RiskSummary.jsx";
-import mockDataArray from "../../data/mockRiskData.js";
+
 
 // Risk Register Function
 function RiskRegister() {
 
-    // Setting the mockDataArray as current risks stored in React state using setRisks function.
-    const [risks, setRisks] = useState(mockDataArray);
+    // UNIT 2 CODE - replaced the mockDataArray with an empty array:
+    const [risks, setRisks] = useState([]);
 
-    // Sets new Risk number.
-    const [riskNumber, setRiskNumber] = useState(mockDataArray.length + 1);
+    // UNIT 2 CODE - MySQL will evenually be responsible for this:
+    const [riskNumber, setRiskNumber] = useState(1);
 
     // Sets the currently selected severity filter to "All" as the default state.
     const [severityFilter, setSeverityFilter] = useState("All");
@@ -39,6 +39,11 @@ function RiskRegister() {
         setRisks(formattedRisks);
 
     }
+    
+    // UNIT 2 CODE - retreives risk records
+    useEffect(() => {
+        getRisks();
+    }, []);
 
     // Function to add a new risk object using the spread operator by updating the 
     // React state with a new array, with the new risk added at the end.
@@ -165,8 +170,8 @@ function RiskRegister() {
 
             </label>
 
-            {/* Passes mock risk data down as a prop to RiskList Child Component & renders RiskList element.
-            Also passes deleteRisk fucntion down to RiskList.jsx as a prop. */}
+            {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
+            Also passes the deleteRisk and editRisk functions down as props. */}
             <RiskList risks={filteredRisks} deleteRisk={(deleteRisk)} editRisk={editRisk} /> 
 
 
