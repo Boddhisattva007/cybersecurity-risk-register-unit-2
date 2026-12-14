@@ -20,6 +20,9 @@ function RiskRegister() {
     // Sets the currently selected status filter to "All" as the default state.
     const [statusFilter, setStatusFilter] = useState("All");
 
+    // UNIT 2 CODE - Sets the default asset filter to "All".
+    const [assetFilter, setAssetFilter] = useState("All");
+
     // UNIT 2 CODE - Get Risks from backend:
     async function getRisks() {
         let response = await fetch ('http://localhost:8080/risks');
@@ -227,12 +230,29 @@ function RiskRegister() {
 
     }
 
+    // UNIT 2 CODE - Updates assetFilter to user selection.
+    function handleAssetFilterChange(event) {
+        setAssetFilter(event.target.value);
+
+    }
+
     // Conditional if statement that filters the pre filtered risks by status when specific status is selected by user.
     if (statusFilter !== "All") {
         // Filters through the risks array...
         filteredRisks = filteredRisks.filter((risk) => {
             // For every risk, compare the status to the user selected status and return true or false.
             return risk.status === statusFilter;
+
+        });
+
+    }
+
+    // UNIT 2 CODE - Filters the previously filtered risks by asset name.
+    if (assetFilter !== "All") {
+        // Filters through the risks array...
+        filteredRisks = filteredRisks.filter((risk) => {
+            // For every asset, compare the asset to the user selected asset and return true or false.
+            return risk.asset === assetFilter;
 
         });
 
@@ -283,6 +303,26 @@ function RiskRegister() {
                     <option value="Open">Open</option>
                     <option value="Closed">Closed</option>
                 </select>
+
+            </label>
+
+            <br />
+            <br />
+
+            <label>
+                Filter by Asset:
+                <br />
+                <select
+                value={assetFilter}
+                onChange={handleAssetFilterChange}
+                >
+                    <option value="All">--</option>
+                    {assets.map((asset) => (
+                        <option key={asset.assetId} value={asset.assetName}>{asset.assetName}</option>
+                    ))}
+
+                </select>
+
 
             </label>
 
