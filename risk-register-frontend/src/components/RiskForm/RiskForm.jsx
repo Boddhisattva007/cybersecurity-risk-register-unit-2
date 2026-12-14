@@ -1,9 +1,9 @@
 import { useState } from "react";
-import Risk from '../../classes/risk.js';
+// import Risk from '../../classes/risk.js';
 import Button from "../../components/Button/Button.jsx";
 
 // RiskForm Function
-function RiskForm({ addRisk, riskNumber, assets }){
+function RiskForm({ addRisk, /*riskNumber, */assets }){
 
     // formData variable that stores the users input for a new risk object.
     const [formData, setFormData] = useState({
@@ -52,6 +52,7 @@ function RiskForm({ addRisk, riskNumber, assets }){
         // Input validation checking that all form fields have been entered.
         if (
             formData.asset === "" ||
+            formData.asset === "Other" && customAsset.trim() === "" ||
             formData.threat === "" ||
             formData.vulnerability === "" ||
             formData.description === "" ||
@@ -67,35 +68,55 @@ function RiskForm({ addRisk, riskNumber, assets }){
         // Clears Error message.
         setFormError("");
 
-        // Turns riskNumber into a string.
-        let nextRiskNumber = String(riskNumber);
-        
-        // Conditional statement determining how many leading 0's are needed.
-        if (nextRiskNumber.length === 1) {
-            nextRiskNumber = "00" + nextRiskNumber;
-        } else if (nextRiskNumber.length === 2) {
-            nextRiskNumber = "0" + nextRiskNumber;
-        } else {
-            nextRiskNumber = nextRiskNumber;
+        // Unit 2 CODE - if statement to determine if a pre existing or custom asset name should be used. 
+        let assetName = formData.asset;
+        if (formData.asset === "Other") {
+            assetName = customAsset.trim();
         }
 
-        // Creates new risk ID.
-        const riskId = `RISK-${nextRiskNumber}`;
+        // // Turns riskNumber into a string.
+        // let nextRiskNumber = String(riskNumber);
+        
+        // // Conditional statement determining how many leading 0's are needed.
+        // if (nextRiskNumber.length === 1) {
+        //     nextRiskNumber = "00" + nextRiskNumber;
+        // } else if (nextRiskNumber.length === 2) {
+        //     nextRiskNumber = "0" + nextRiskNumber;
+        // } else {
+        //     nextRiskNumber = nextRiskNumber;
+        // }
 
-        // Creates a new risk object from user input.
-        const newRisk = new Risk(
-            riskId,
-            formData.asset,
-            formData.threat,
-            formData.vulnerability,
-            formData.description,
-            Number(formData.likelihood),
-            Number(formData.impact),
-            formData.mitigation,
-            formData.status,
-            formData.owner
+        // // Creates new risk ID.
+        // const riskId = `RISK-${nextRiskNumber}`;
 
-        );
+        // // Creates a new risk object from user input.
+        // const newRisk = new Risk(
+        //     riskId,
+        //     formData.asset,
+        //     formData.threat,
+        //     formData.vulnerability,
+        //     formData.description,
+        //     Number(formData.likelihood),
+        //     Number(formData.impact),
+        //     formData.mitigation,
+        //     formData.status,
+        //     formData.owner
+
+        // );
+
+        // UNIT 2 CODE - Creates a backend risk object.
+        const newRisk = {
+            asset: assetName,
+            threat: formData.threat,
+            vulnerability: formData.vulnerability,
+            description: formData.description,
+            likelihood: Number(formData.likelihood),
+            impact: Number(formData.impact),
+            mitigation: formData.mitigation,
+            status: formData.status,
+            owner: formData.owner,
+
+        };
 
         // Adds new risk object to the risks array.
         addRisk(newRisk);
@@ -112,6 +133,9 @@ function RiskForm({ addRisk, riskNumber, assets }){
             status: "Open",
             owner: ""
         })
+
+        // UNIT 2 CODE - Clears the custom asset input.
+        setCustomAsset("");
 
 
     }
@@ -141,10 +165,10 @@ function RiskForm({ addRisk, riskNumber, assets }){
                     onChange={handleChange}
                     > 
 
-                    {/* Default value. */}
+                    {/* UNIT 2 CODE - Default value. */}
                     <option value="">-- Select an Asset --</option>
 
-                    {/* Displays asset records. */}
+                    {/* UNIT 2 CODE - Displays asset records. */}
                     {assets.map((asset) => (
                         <option 
                         key={asset.assetId}
@@ -152,12 +176,12 @@ function RiskForm({ addRisk, riskNumber, assets }){
                         >{asset.assetName}</option>
                     ))}
 
-                    {/* User option to add their own. */}
+                    {/* UNIT 2 CODE - User option to add their own. */}
                     <option value="Other">Other</option>
 
                     </select>
 
-                    {/* Switches to text input when user selects Other. */}
+                    {/* UNIT 2 CODE - Switches to text input when user selects Other. */}
                     {formData.asset === "Other" && (
                         <input 
                         type="text"

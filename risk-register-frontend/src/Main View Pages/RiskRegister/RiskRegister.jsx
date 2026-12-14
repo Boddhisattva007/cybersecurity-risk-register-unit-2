@@ -14,8 +14,8 @@ function RiskRegister() {
     // UNIT 2 CODE - stores assetes received from the backend:
     const [assets, setAssets] = useState([]);
 
-    // UNIT 2 CODE - MySQL will evenually be responsible for this:
-    const [riskNumber, setRiskNumber] = useState(1);
+    // // UNIT 2 CODE - MySQL will evenually be responsible for this:
+    // const [riskNumber, setRiskNumber] = useState(1);
 
     // Sets the currently selected severity filter to "All" as the default state.
     const [severityFilter, setSeverityFilter] = useState("All");
@@ -52,6 +52,44 @@ function RiskRegister() {
         setAssets(retreivedAssets);
 
     }
+
+    // UNIT 2 CODE - Identifies an existing asset or creaets a new one.
+    async function createNewAsset(assetName) {
+
+        // UNIT 2 CODE - compares the asset entered to available assetes, if different, new asset name is returned.
+        for (let asset of assets) {
+            if(asset.assetName.toLowerCase() === assetName.toLowerCase()) {
+                return asset;
+            }
+
+
+        }
+
+        // UNIT 2 CODE - assigns new assetName to newAsset variable
+        const newAsset = {assetName: assetName};
+
+        // UNIT 2 CODE - sends it to the backend
+        let response = await fetch('http://localhost:8080/assets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newAsset)
+        });
+
+        // UNIT 2 CODE - was it received by the backend?
+        if (!response.ok) {
+            return null;
+        }
+
+        // UNIT 2 CODE - if so, assign it to savedAsset
+        let savedAsset = await response.json();
+
+        // UNIT 2 CODE - updates the saved assets for future use
+        await getAssets();
+
+        return savedAsset();    
+
+
+    }
     
     // UNIT 2 CODE - retreives risk and asset records
     useEffect(() => {
@@ -60,12 +98,47 @@ function RiskRegister() {
 
     }, []);
 
-    // Function to add a new risk object using the spread operator by updating the 
-    // React state with a new array, with the new risk added at the end.
-    function addRisk(newRisk) {
-        setRisks([...risks, newRisk]);
-        setRiskNumber(riskNumber + 1);
+    // // Function to add a new risk object using the spread operator by updating the 
+    // // React state with a new array, with the new risk added at the end.
+    // function addRisk(newRisk) {
+    //     setRisks([...risks, newRisk]);
+    //     // setRiskNumber(riskNumber + 1);
 
+    // }
+
+    // UNIT 2 CODE - Saves a new risk to the backend:
+    async function addRisk(newRisk) {
+        let selectedAsset = await createNewAsset(newRisk.asset);
+
+        if (selectedAsset === null) {
+            return false;
+        }
+
+        const backendRisk = {
+            asset: { assetId: selectedAsset.assetId },
+            threat: newRisk.threat,
+            vulnerability: newRisk.vulnerability,
+            description: newRisk.description,
+            likelihood: newRisk.likelihood,
+            impact: newRisk.impact,
+            mitigation: newRisk.mitigation,
+            status: newRisk.status,
+            riskOwner: newRisk.owner
+
+        };
+
+        let response = await fetch ('http://localhost:8080/risks', {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(backendRisk)
+        });
+
+        if (response.ok) {
+            await getRisks();
+            return true;
+        } else {
+            return false;
+        }
     }
 
     // Function to delete a risk object.
@@ -147,7 +220,7 @@ function RiskRegister() {
             <h1 className="risk-reg-heading">Risk Register</h1>
 
             {/* UNIT 2 CODE - Passes the addRisk function, riskNumber, and asset records down to RiskForm.*/}
-            <RiskForm addRisk={addRisk} riskNumber={riskNumber} assets={assets}/>
+            <RiskForm addRisk={addRisk} assets={assets}/>
 
             <h2 className="filter-risks-heading">Filter Risks</h2>
 
