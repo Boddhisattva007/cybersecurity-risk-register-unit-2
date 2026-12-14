@@ -14,9 +14,6 @@ function RiskRegister() {
     // UNIT 2 CODE - stores assetes received from the backend:
     const [assets, setAssets] = useState([]);
 
-    // // UNIT 2 CODE - MySQL will evenually be responsible for this:
-    // const [riskNumber, setRiskNumber] = useState(1);
-
     // Sets the currently selected severity filter to "All" as the default state.
     const [severityFilter, setSeverityFilter] = useState("All");
 
@@ -98,14 +95,6 @@ function RiskRegister() {
 
     }, []);
 
-    // // Function to add a new risk object using the spread operator by updating the 
-    // // React state with a new array, with the new risk added at the end.
-    // function addRisk(newRisk) {
-    //     setRisks([...risks, newRisk]);
-    //     // setRiskNumber(riskNumber + 1);
-
-    // }
-
     // UNIT 2 CODE - Saves a new risk to the backend:
     async function addRisk(newRisk) {
 
@@ -154,21 +143,46 @@ function RiskRegister() {
         setRisks(risks.filter((risk) => risk.riskId !== riskId));
     }
 
-    // Function that allows the user to edit a risk after being submitted.
-    function editRisk(updatedRisk){
+    // UNIT 2 CODE - Updates/edits a risk that already exists in the backend:
+    async function editRisk(updatedRisk){
 
-        // Uses .map to return a new array with the updated risk object.
-        setRisks(risks.map((risk) => {
+        // UNIT 2 CODE - updates/edits the asset of an associated risk
+        let selectedAsset = await getOrCreateAsset(updatedRisk.asset.trim());
 
-            // Conditional statement to return either the edited/updated risk object or not.
-            if (risk.riskId === updatedRisk.riskId){
-                return updatedRisk;
-            } else {
-                return risk;
-            }
-        
-        }));
+        // UNIT 2 CODE - will not save the asset if the process fails
+        if (selectedAsset === null) {
+        return false;
+        }
 
+        // UNIT 2 CODE - formats the data for the backend
+        const backendRisk = {
+            riskId: updatedRisk.riskId,
+            asset: { assetId: selectedAsset.assetId },
+            threat: updatedRisk.threat,
+            vulnerability: updatedRisk.vulnerability,
+            description: updatedRisk.description,
+            likelihood: updatedRisk.likelihood,
+            impact: updatedRisk.impact,
+            mitigation: updatedRisk.mitigation,
+            status: updatedRisk.status,
+            riskOwner: updatedRisk.owner
+
+        };
+
+        // UNIT 2 CODE - sends the updated risk to the backend
+        let response = await fetch(`http://localhost:8080/risks/${updatedRisk.riskId}`, {
+            method: "PUT",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(backendRisk)
+        });
+
+        // UNIT 2 CODE - validates a succesful save
+        if (response.ok) {
+            await getRisks();
+            return true;
+        } else {
+            return false;
+        }
     }
 
     // Updates severityFilter to user selection.

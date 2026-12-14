@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
-import Risk from '../../classes/risk.js';
 import Button from "../../components/Button/Button.jsx";
 
 //Risk Card function
@@ -53,7 +52,7 @@ function RiskCard({ risk, deleteRisk, editRisk }){
     }
 
     // Handler function that creates an updated risk object and allows the user to either "save" or "cancel" their edits.
-    function handleEditSubmit(event) {
+    async function handleEditSubmit(event) {
 
         event.preventDefault()
 
@@ -80,24 +79,30 @@ function RiskCard({ risk, deleteRisk, editRisk }){
         // Sets the error message back to an empty string after successful input validation.
         setEditFormError("");
 
-        // Creates the updated risk object with the field changes entered by the user. 
-        const updatedRisk = new Risk(
-            risk.riskId,
-            editedFormData.asset,
-            editedFormData.threat,
-            editedFormData.vulnerability,
-            editedFormData.description,
-            Number(editedFormData.likelihood),
-            Number(editedFormData.impact),
-            editedFormData.mitigation,
-            editedFormData.status,
-            editedFormData.owner
-        );
+        // UNIT 2 CODE - Creates an updated Risk object for the backend.
+        const updatedRisk = {
+            riskId: risk.riskId,
+            asset: editedFormData.asset,
+            threat: editedFormData.threat,
+            vulnerability: editedFormData.vulnerability,
+            description: editedFormData.description,
+            likelihood: Number(editedFormData.likelihood),
+            impact: Number(editedFormData.impact),
+            mitigation: editedFormData.mitigation,
+            status: editedFormData.status,
+            owner: editedFormData.owner
+        };
 
-        //Passes updatedRisk to editRisk function in the RiskRegister.
-        editRisk(updatedRisk);
+        // UNIT 2 CODE - Updates the risk and awaits response from the backend.
+        let successfulUpdate = await editRisk(updatedRisk);
 
-        // Sets isEditing back to false.
+        // UNIT 2 CODE - Throws ERROR if unsuccessful.
+        if (!successfulUpdate) {
+            setEditFormError("ERROR: Unable to update risk.");
+            return;
+        }
+
+        // Sets isEditing back to false if update was successful.
         setIsEditing(false);
 
 

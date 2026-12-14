@@ -1,9 +1,8 @@
 import { useState } from "react";
-// import Risk from '../../classes/risk.js';
 import Button from "../../components/Button/Button.jsx";
 
 // RiskForm Function
-function RiskForm({ addRisk, /*riskNumber, */assets }){
+function RiskForm({ addRisk, assets }){
 
     // formData variable that stores the users input for a new risk object.
     const [formData, setFormData] = useState({
@@ -74,35 +73,6 @@ function RiskForm({ addRisk, /*riskNumber, */assets }){
             assetName = customAsset.trim();
         }
 
-        // // Turns riskNumber into a string.
-        // let nextRiskNumber = String(riskNumber);
-        
-        // // Conditional statement determining how many leading 0's are needed.
-        // if (nextRiskNumber.length === 1) {
-        //     nextRiskNumber = "00" + nextRiskNumber;
-        // } else if (nextRiskNumber.length === 2) {
-        //     nextRiskNumber = "0" + nextRiskNumber;
-        // } else {
-        //     nextRiskNumber = nextRiskNumber;
-        // }
-
-        // // Creates new risk ID.
-        // const riskId = `RISK-${nextRiskNumber}`;
-
-        // // Creates a new risk object from user input.
-        // const newRisk = new Risk(
-        //     riskId,
-        //     formData.asset,
-        //     formData.threat,
-        //     formData.vulnerability,
-        //     formData.description,
-        //     Number(formData.likelihood),
-        //     Number(formData.impact),
-        //     formData.mitigation,
-        //     formData.status,
-        //     formData.owner
-
-        // );
 
         // UNIT 2 CODE - Creates a backend risk object.
         const newRisk = {
@@ -145,8 +115,6 @@ function RiskForm({ addRisk, /*riskNumber, */assets }){
 
 
     }
-
-    
 
     return(
 
