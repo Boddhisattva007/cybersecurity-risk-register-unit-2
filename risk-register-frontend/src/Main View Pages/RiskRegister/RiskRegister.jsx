@@ -136,11 +136,19 @@ function RiskRegister() {
         }
     }
 
-    // Function to delete a risk object.
-    // Filters every risk object by riskId and creates a new array 
-    // where only the risks not being deleted remain.
-    function deleteRisk(riskId) {
-        setRisks(risks.filter((risk) => risk.riskId !== riskId));
+    // UNIT 2 CODE - Deletes an already existing risk in the backend:
+    async function deleteRisk(riskId) {
+
+        // UNIT 2 CODE - Sends a DELETE request to the backend.
+        let response = await fetch (`http://localhost:8080/risks/${riskId}`, {
+            method: "DELETE"
+        });
+
+        // UNIT 2 CODE - Validates a successful deletion.
+        if (response.ok) {
+            await getRisks();
+        }
+
     }
 
     // UNIT 2 CODE - Updates/edits a risk that already exists in the backend:
