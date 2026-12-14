@@ -22,6 +22,9 @@ function RiskForm({ addRisk, riskNumber, assets }){
     // formError variable assigned to store form validation errors.
     const [formError, setFormError] = useState("");
 
+    // UNIT 2 CODE - Stores the name of an asset as defined by the user.
+    const [customAsset, setCustomAsset] = useState("");
+
     // Input handler function that updaes the values of the formData object when a user enters new risk information.
     function handleChange(event) {
 
@@ -31,6 +34,12 @@ function RiskForm({ addRisk, riskNumber, assets }){
         //Sets the formData with the updated key/value pair entered by the user.
         setFormData({ ...formData, [name]: value});
 
+
+    }
+
+    // UNIT 2 CODE - Updates the asset name to the one the user typed in.
+    function handleCustomAssetChange(event) {
+        setCustomAsset(event.target.value);
 
     }
 
@@ -147,6 +156,18 @@ function RiskForm({ addRisk, riskNumber, assets }){
                     <option value="Other">Other</option>
 
                     </select>
+
+                    {/* Switches to text input when user selects Other. */}
+                    {formData.asset === "Other" && (
+                        <input 
+                        type="text"
+                        name="customAsset"
+                        placeholder="Enter Asset Name"
+                        value={customAsset}
+                        onChange={handleCustomAssetChange}
+                        />
+
+                    )}
 
                 </label>
 
