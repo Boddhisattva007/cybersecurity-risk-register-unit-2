@@ -146,8 +146,8 @@ function RiskRegister() {
 
             <h1 className="risk-reg-heading">Risk Register</h1>
 
-            {/* Passes down addRisk function to the RiskForm Child Component. */}
-            <RiskForm addRisk={addRisk} riskNumber={riskNumber}/>
+            {/* UNIT 2 CODE - Passes the addRisk function, riskNumber, and asset records down to RiskForm.*/}
+            <RiskForm addRisk={addRisk} riskNumber={riskNumber} assets={assets}/>
 
             <h2 className="filter-risks-heading">Filter Risks</h2>
 

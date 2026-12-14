@@ -3,7 +3,7 @@ import Risk from '../../classes/risk.js';
 import Button from "../../components/Button/Button.jsx";
 
 // RiskForm Function
-function RiskForm({ addRisk, riskNumber }){
+function RiskForm({ addRisk, riskNumber, assets }){
 
     // formData variable that stores the users input for a new risk object.
     const [formData, setFormData] = useState({
@@ -126,12 +126,27 @@ function RiskForm({ addRisk, riskNumber }){
                 <label>
                     Asset:
                     <br />
-                    <input 
-                    type="text"
+                    <select
                     name="asset"
                     value={formData.asset}
                     onChange={handleChange}
-                    />
+                    > 
+
+                    {/* Default value. */}
+                    <option value="">-- Select an Asset --</option>
+
+                    {/* Displays asset records. */}
+                    {assets.map((asset) => (
+                        <option 
+                        key={asset.assetId}
+                        value={asset.assetName}
+                        >{asset.assetName}</option>
+                    ))}
+
+                    {/* User option to add their own. */}
+                    <option value="Other">Other</option>
+
+                    </select>
 
                 </label>
 
