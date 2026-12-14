@@ -43,8 +43,8 @@ function RiskForm({ addRisk, /*riskNumber, */assets }){
 
     }
 
-    // Function that creates and adds a new risk.
-    function handleSubmit(event) {
+    // UNIT 2 CODE - Creates and submits a new risk to the backend
+    async function handleSubmit(event) {
 
         // Prevents a refresh of the browswer when submit button is pushed.
         event.preventDefault();
@@ -118,8 +118,14 @@ function RiskForm({ addRisk, /*riskNumber, */assets }){
 
         };
 
-        // Adds new risk object to the risks array.
-        addRisk(newRisk);
+        // UNIT 2 CODE - Saves the risk to the backend and awaits it's response
+        let successfulSave = await addRisk(newRisk);
+
+        // UNIT 2 CODE - if unsuccessful, throws error message
+        if(!successfulSave) {
+            setFormError("ERROR: Unable to save risk.");
+            return;
+        }
 
         // Resets formData after Add Risk button is clicked.
         setFormData({

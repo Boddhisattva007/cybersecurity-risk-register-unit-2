@@ -54,7 +54,7 @@ function RiskRegister() {
     }
 
     // UNIT 2 CODE - Identifies an existing asset or creaets a new one.
-    async function createNewAsset(assetName) {
+    async function getOrCreateAsset(assetName) {
 
         // UNIT 2 CODE - compares the asset entered to available assetes, if different, new asset name is returned.
         for (let asset of assets) {
@@ -86,7 +86,7 @@ function RiskRegister() {
         // UNIT 2 CODE - updates the saved assets for future use
         await getAssets();
 
-        return savedAsset();    
+        return savedAsset;    
 
 
     }
@@ -108,12 +108,16 @@ function RiskRegister() {
 
     // UNIT 2 CODE - Saves a new risk to the backend:
     async function addRisk(newRisk) {
-        let selectedAsset = await createNewAsset(newRisk.asset);
 
+        // UNIT 2 CODE - Identifies or creates the asset associated with the risk.
+        let selectedAsset = await getOrCreateAsset(newRisk.asset);
+
+        // UNIT 2 CODE - will not save the asset if the process fails
         if (selectedAsset === null) {
             return false;
         }
 
+        // UNIT 2 CODE - formats the data for the backend
         const backendRisk = {
             asset: { assetId: selectedAsset.assetId },
             threat: newRisk.threat,
@@ -127,12 +131,14 @@ function RiskRegister() {
 
         };
 
+        // UNIT 2 CODE - sends the new risk to the backend
         let response = await fetch ('http://localhost:8080/risks', {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(backendRisk)
         });
 
+        // UNIT 2 CODE - validates a succesful save
         if (response.ok) {
             await getRisks();
             return true;
