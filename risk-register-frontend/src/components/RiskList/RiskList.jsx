@@ -1,7 +1,7 @@
 import RiskCard from "../RiskCard/RiskCard.jsx";
 
 // RiskList Function
-function RiskList({ risks, deleteRisk, editRisk }){
+function RiskList({ risks, totalRisks, deleteRisk, editRisk }){
 
     return(
         
@@ -9,6 +9,12 @@ function RiskList({ risks, deleteRisk, editRisk }){
         <section>
 
             <h2 className="saved-risks">Saved Risks</h2>
+
+            {/* UNIT 2 CODE - Displays message if no risks are saved. */}
+            {totalRisks === 0 && (
+                <p>No risks have been added yet.</p>
+
+            )}
 
             {/* Accepts the risks prop and uses .map to create a new risk card [array] for each, 
             assigning riskId as a unique key for each risk card while also passing along each risk item

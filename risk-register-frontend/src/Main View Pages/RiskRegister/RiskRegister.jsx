@@ -339,7 +339,7 @@ function RiskRegister({selectedAsset}) {
 
                     {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
                     Also passes the deleteRisk and editRisk functions down as props. */}
-                    <RiskList risks={filteredRisks} deleteRisk={deleteRisk} editRisk={editRisk}/>
+                    <RiskList risks={filteredRisks} totalRisks={risks.length} deleteRisk={deleteRisk} editRisk={editRisk}/>
 
                 </div>
 
