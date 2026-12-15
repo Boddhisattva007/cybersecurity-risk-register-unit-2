@@ -277,6 +277,11 @@ button:hover {
 
 /* About Page */
 
+.about-page {
+  width: 100%;
+  max-width: 600px;
+}
+
 .about-page table {
   margin: 20px 0;
 }
