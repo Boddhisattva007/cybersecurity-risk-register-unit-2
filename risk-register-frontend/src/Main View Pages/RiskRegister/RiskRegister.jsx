@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
 import RiskForm from "../../components/RiskForm/RiskForm.jsx";
 import RiskList from "../../components/RiskList/RiskList.jsx";
-// import RiskSummary from "../../components/RiskSummary/RiskSummary.jsx";
+
 
 
 // Risk Register Function
@@ -205,21 +204,12 @@ function RiskRegister({selectedAsset}) {
     // Initializes filteredRisks variable to all risks in the risks array.
     let filteredRisks = risks;
 
-    // Conditional if statement runs if the user selects a severity level other than "All".
+    // UNIT 2 CODE - filters risks using backend calculated severity score
     if(severityFilter !== "All") {
-        // Filters through the risks array...
-        filteredRisks = risks.filter((risk) => {
 
-            // Calculates the riskScore with the riskScoreCalculation function and store it in the locacl variable riskScore.
-            const riskScore = riskScoreCalculation(risk.likelihood, risk.impact);
+        filteredRisks = filteredRisks.filter((risk) => {
 
-            // Uses the riskScore calculation to determine level of severity with the riskScoreSeverity function.
-            // Then stores it in the local severity variable.
-            const severity = riskScoreSeverity(riskScore);
-
-            // Takes the severity string returned by the riskScoreSeverity function and compares it to the user selected
-            // severity level, if they match it returns true. If true, the new array contains only those risks.
-            return severity === severityFilter;
+            return risk.severity === severityFilter;
             
         });
     }
