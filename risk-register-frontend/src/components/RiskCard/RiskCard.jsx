@@ -55,17 +55,17 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
         event.preventDefault()
 
-        // Conditional if statement that checks to see if all form fields have been completed.
+        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries
         if (
-            editedFormData.asset === "" ||
-            editedFormData.threat === "" ||
-            editedFormData.vulnerability === "" ||
-            editedFormData.description === "" ||
+            editedFormData.asset.trim() === "" ||
+            editedFormData.threat.trim() === "" ||
+            editedFormData.vulnerability.trim() === "" ||
+            editedFormData.description.trim() === "" ||
             editedFormData.likelihood === "" ||
             editedFormData.impact === "" ||
-            editedFormData.mitigation === "" ||
+            editedFormData.mitigatio.trim() === "" ||
             editedFormData.status === "" ||
-            editedFormData.owner === ""
+            editedFormData.owner.trim() === ""
         ){
 
             setEditFormError("ERROR: All fields must be completed.");
@@ -328,7 +328,7 @@ function RiskCard({ risk, deleteRisk, editRisk }){
                         Risk Severity: {" "}
 
                         <span className={`severity-badge ${severity.toLowerCase()}`}>{severity}</span>
-                        
+
                     </h4>
 
                     {/* Edit Button */}

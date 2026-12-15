@@ -49,7 +49,7 @@ function RiskForm({ addRisk, assets, selectedAsset }){
         // Prevents a refresh of the browswer when submit button is pushed.
         event.preventDefault();
 
-        // Input validation checking that all form fields have been entered.
+        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries
         if (
             formData.asset === "" ||
             formData.asset === "Other" && customAsset.trim() === "" ||
