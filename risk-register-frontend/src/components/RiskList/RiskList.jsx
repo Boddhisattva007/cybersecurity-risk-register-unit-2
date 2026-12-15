@@ -16,6 +16,11 @@ function RiskList({ risks, totalRisks, deleteRisk, editRisk }){
 
             )}
 
+            {/* UNIT 2 CODE - Displays a message when no risks match the user selected filters. */}
+            {totalRisks > 0 && risks.length === 0 && (
+                <p>No risks of that type were found.</p>
+            )}
+
             {/* Accepts the risks prop and uses .map to create a new risk card [array] for each, 
             assigning riskId as a unique key for each risk card while also passing along each risk item
             from the risks prop as values. */}
