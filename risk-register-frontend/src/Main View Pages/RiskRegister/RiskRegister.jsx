@@ -22,6 +22,9 @@ function RiskRegister({selectedAsset}) {
     // UNIT 2 CODE - Sets the default asset filter to "All".
     const [assetFilter, setAssetFilter] = useState("All");
 
+    // UNIT 2 CODE - stores error if delete risk is unsuccessful:
+    const [deleteError, setDeleteError] = useState("");
+
     // UNIT 2 CODE - Get Risks from backend:
     async function getRisks() {
         let response = await fetch ('http://localhost:8080/risks');
@@ -141,14 +144,23 @@ function RiskRegister({selectedAsset}) {
     // UNIT 2 CODE - Deletes an already existing risk in the backend:
     async function deleteRisk(riskId) {
 
-        // UNIT 2 CODE - Sends a DELETE request to the backend.
-        let response = await fetch (`http://localhost:8080/risks/${riskId}`, {
-            method: "DELETE"
-        });
+        // clears any previous error messages
+        setDeleteError("");
 
-        // UNIT 2 CODE - Validates a successful deletion.
-        if (response.ok) {
-            await getRisks();
+        try {
+            let response = await fetch(`http://localhost:8080/risks/${riskId}`, {
+                method: "DELETE"
+            });
+
+            // validates a successful deletion
+            if (response.ok) {
+                await getRisks();
+            } else {
+                setDeleteError("ERROR: Unable to delete risk.");
+            }
+
+        } catch (error) {
+            setDeleteError("ERROR: Unable to complete request.");
         }
 
     }
@@ -336,6 +348,9 @@ function RiskRegister({selectedAsset}) {
                         </select>
 
                     </label>
+
+                    {/* UNIT 2 CODE - displays risk deletion errors */}
+                    {deleteError && <p>{deleteError}</p>}
 
                     {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
                     Also passes the deleteRisk and editRisk functions down as props. */}
