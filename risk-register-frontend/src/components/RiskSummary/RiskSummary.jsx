@@ -1,4 +1,4 @@
-// import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
+import SummaryCard from "../SummaryCard/SummaryCard.jsx";
 
 //Risk Summary Function
 function RiskSummary({ riskSummary }) {
@@ -23,45 +23,19 @@ function RiskSummary({ riskSummary }) {
             {/* UNIT 2 CODE - Risk severity summary cards. */}
             <div className="risk-severity-summary">
 
-                <div className="summary-card">
-                    <p>Low Risks</p>
-                    <h2>{lowRisks}</h2>
-                </div>
-
-                <div className="summary-card">
-                    <p>Moderate Risks</p>
-                    <h2>{moderateRisks}</h2>
-                </div>
-
-                <div className="summary-card">
-                    <p>High Risks</p>
-                    <h2>{highRisks}</h2>
-                </div>
-
-                <div className="summary-card">
-                    <p>Critical Risks</p>
-                    <h2>{criticalRisks}</h2>
-                </div>
+                <SummaryCard title="Low Risks" count={lowRisks} />
+                <SummaryCard title="Moderate Risks" count={moderateRisks} />
+                <SummaryCard title="High Risks" count={highRisks} />
+                <SummaryCard title="Critical Risks" count={criticalRisks} />
 
             </div>
 
             {/* UNIT 2 CODE - Risk status summary cards. */}
             <div className="risk-status-summary">
 
-                <div className="summary-card">
-                    <p>Total Risks</p>
-                    <h2>{totalRisks}</h2>
-                </div>
-
-                <div className="summary-card">
-                    <p>Open Risks</p>
-                    <h2>{openRisks}</h2>
-                </div>
-
-                <div className="summary-card">
-                    <p>Closed Risks</p>
-                    <h2>{closedRisks}</h2>
-                </div>
+                <SummaryCard title="Total Risks" count={totalRisks} />
+                <SummaryCard title="Open Risks" count={openRisks} />
+                <SummaryCard title="Closed Risks" count={closedRisks} />
 
         </div>
 
