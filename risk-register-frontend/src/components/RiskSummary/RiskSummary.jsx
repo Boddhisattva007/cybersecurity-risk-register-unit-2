@@ -1,45 +1,57 @@
-import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
+// import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
 
 //Risk Summary Function
-function RiskSummary({ risks }) {
-    //Takes risks array length and assigns it to totalRisks variable.
-    const totalRisks = risks.length;
+function RiskSummary({ riskSummary }) {
 
-    // Filters through the risks array and returns a new array with the total number (.length)
-    // of risk items that are labled "Open", then assigns them to the openRisks variable.
-    const openRisks = risks.filter((risk) => risk.status === "Open").length
+    // UNIT 2 CODE - retrieves risk totals from backend
+    const totalRisks = riskSummary.totalRisks;
+    const openRisks = riskSummary.openRisks;
+    const closedRisks = riskSummary.closedRisks;
 
-    // Filters through the risks array and returns a new array with the total number (.length)
-    // of risk items that are labled "Closed", then assigns them to the closedRisks variable.
-    const closedRisks = risks.filter((risk) => risk.status === "Closed").length;
+    // UNIT 2 CODE - retrieves risk severity totals from backend
+    const lowRisks = riskSummary.lowRisks;
+    const moderateRisks = riskSummary.moderateRisks;
+    const highRisks = riskSummary.highRisks;
+    const criticalRisks = riskSummary.criticalRisks;
 
-    // Initializing risk severity variables.
-    let lowRisks = 0;
-    let moderateRisks = 0;
-    let highRisks = 0;
-    let criticalRisks = 0;
+    //     //Takes risks array length and assigns it to totalRisks variable.
+//     const totalRisks = risks.length;
 
-    // For each risk in the risks array...
-    risks.forEach((risk) => {
+//     // Filters through the risks array and returns a new array with the total number (.length)
+//     // of risk items that are labled "Open", then assigns them to the openRisks variable.
+//     const openRisks = risks.filter((risk) => risk.status === "Open").length
 
-        // Calculate the riskScore with the riskScoreCalculation function.
-        const riskScore = riskScoreCalculation(risk.likelihood, risk.impact);
+//     // Filters through the risks array and returns a new array with the total number (.length)
+//     // of risk items that are labled "Closed", then assigns them to the closedRisks variable.
+//     const closedRisks = risks.filter((risk) => risk.status === "Closed").length;
 
-        // Use the riskScore calculation to determine level of severity with the riskScoreSeverity function.
-        const severity = riskScoreSeverity(riskScore);
+//     // Initializing risk severity variables.
+//     let lowRisks = 0;
+//     let moderateRisks = 0;
+//     let highRisks = 0;
+//     let criticalRisks = 0;
+
+//     // For each risk in the risks array...
+//     risks.forEach((risk) => {
+
+//         // Calculate the riskScore with the riskScoreCalculation function.
+//         const riskScore = riskScoreCalculation(risk.likelihood, risk.impact);
+
+//         // Use the riskScore calculation to determine level of severity with the riskScoreSeverity function.
+//         const severity = riskScoreSeverity(riskScore);
             
-        // Conditional if statement block that separates the risk items/cards by severity level.
-        if (severity === "Low") {
-            lowRisks = lowRisks + 1;
-        } else if (severity === "Moderate") {
-            moderateRisks = moderateRisks + 1;
-        } else if (severity === "High") {
-            highRisks = highRisks + 1;
-        } else if (severity === "Critical") {
-            criticalRisks = criticalRisks + 1;
-        }
+//         // Conditional if statement block that separates the risk items/cards by severity level.
+//         if (severity === "Low") {
+//             lowRisks = lowRisks + 1;
+//         } else if (severity === "Moderate") {
+//             moderateRisks = moderateRisks + 1;
+//         } else if (severity === "High") {
+//             highRisks = highRisks + 1;
+//         } else if (severity === "Critical") {
+//             criticalRisks = criticalRisks + 1;
+//         }
 
-    });
+//     });
 
 
     return(

@@ -8,8 +8,8 @@ function Home({selectedAsset, setSelectedAsset}) {
     // UNIT 2 CODE - Variable that stores the users selected asset from the backend.
     const [assets, setAssets] = useState([]);
 
-    // UNIT 2 CODE - Variable that stores risk records from the backend.
-    const [risks, setRisks] = useState([]);
+    // UNIT 2 CODE - Variable that stores the risk summary from the backend.
+    const [riskSummary, setRiskSummary] = useState(null);
 
     // UNIT 2 CODE - Retreives assets from backend.
     async function getAssets() {
@@ -20,19 +20,19 @@ function Home({selectedAsset, setSelectedAsset}) {
         setAssets(retrievedAssets);
     }
 
-    // UNIT 2 CODE - Retrieves risks from the backend.
-    async function getRisks() {
+    // UNIT 2 CODE - Retrieves the risk summary from the backend.
+    async function getRiskSummary() {
 
-        let response = await fetch ('http://localhost:8080/risks');
-        let retrievedRisks = await response.json();
+        let response = await fetch ('http://localhost:8080/risks/summary');
+        let retrievedRiskSummary = await response.json();
 
-        setRisks(retrievedRisks);
+        setRiskSummary(retrievedRiskSummary);
     }
 
-    // UNIT 2 CODE - Automatically retreives assets when Home page loads.
+    // UNIT 2 CODE - Automatically retreives assets and risk summary when Home page loads.
     useEffect(() => {
         getAssets();
-        getRisks();
+        getRiskSummary();
     }, []);
 
     // UNIT 2 CODE - Event handler that sets the asset to the users selection.
@@ -51,9 +51,9 @@ function Home({selectedAsset, setSelectedAsset}) {
             
             </div>
 
-            {/* UNIT 2 CODE - Risk Summary section. */}
+            {/* UNIT 2 CODE - Displays the risk summary from the backend. */}
             <div className="home-risk-summary">
-                <RiskSummary risks={risks}/>
+                {riskSummary && <RiskSummary riskSummary={riskSummary}/>}
             </div>
 
             {/* UNIT 2 CODE - Get Started section. */}
