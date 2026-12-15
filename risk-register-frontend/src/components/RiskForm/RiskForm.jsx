@@ -53,13 +53,13 @@ function RiskForm({ addRisk, assets, selectedAsset }){
         if (
             formData.asset === "" ||
             formData.asset === "Other" && customAsset.trim() === "" ||
-            formData.threat === "" ||
-            formData.vulnerability === "" ||
-            formData.description === "" ||
+            formData.threat.trim() === "" ||
+            formData.vulnerability.trim() === "" ||
+            formData.description.trim() === "" ||
             formData.likelihood === "" ||
             formData.impact === "" ||
-            formData.mitigation === "" ||
-            formData.owner === "" 
+            formData.mitigation.trim() === "" ||
+            formData.owner.trim() === "" 
         ) {
             setFormError("ERROR: All fields must be completed.");
             return;
