@@ -8,7 +8,6 @@ function SummaryCard({ title, count, severity = "" }) {
             <h2>{count}</h2>
         </div>
 
-
     );
     
 }

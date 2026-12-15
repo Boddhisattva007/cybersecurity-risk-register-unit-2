@@ -8,7 +8,6 @@ function Footer() {
         </footer>
     );
 
-
 }
 //Exportign Footer
 export default Footer;

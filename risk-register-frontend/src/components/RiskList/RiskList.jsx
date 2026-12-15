@@ -5,7 +5,6 @@ function RiskList({ risks, totalRisks, deleteRisk, editRisk }){
 
     return(
         
-
         <section>
 
             <h2 className="saved-risks">Saved Risks</h2>
@@ -32,9 +31,6 @@ function RiskList({ risks, totalRisks, deleteRisk, editRisk }){
                 editRisk={editRisk}
                 />
             ))}
-
-            
-            
 
         </section>
 

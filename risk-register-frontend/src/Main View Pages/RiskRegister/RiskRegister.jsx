@@ -2,15 +2,13 @@ import { useState, useEffect } from "react";
 import RiskForm from "../../components/RiskForm/RiskForm.jsx";
 import RiskList from "../../components/RiskList/RiskList.jsx";
 
-
-
 // Risk Register Function
 function RiskRegister({selectedAsset}) {
 
-    // UNIT 2 CODE - replaced the mockDataArray with an empty array:
+    // UNIT 2 CODE - Replaced the mockDataArray with an empty array.
     const [risks, setRisks] = useState([]);
 
-    // UNIT 2 CODE - stores assetes received from the backend:
+    // UNIT 2 CODE - Stores assetes received from the backend.
     const [assets, setAssets] = useState([]);
 
     // Sets the currently selected severity filter to "All" as the default state.
@@ -22,15 +20,15 @@ function RiskRegister({selectedAsset}) {
     // UNIT 2 CODE - Sets the default asset filter to "All".
     const [assetFilter, setAssetFilter] = useState("All");
 
-    // UNIT 2 CODE - stores error if delete risk is unsuccessful:
+    // UNIT 2 CODE - Stores error if delete risk is unsuccessful.
     const [deleteError, setDeleteError] = useState("");
 
-    // UNIT 2 CODE - Get Risks from backend:
+    // UNIT 2 CODE - Get Risks from backend.
     async function getRisks() {
         let response = await fetch ('http://localhost:8080/risks');
         let retrievedRisks = await response.json();
         
-        // formats backend risks to the front end risk data structure
+        // Formats backend risks to the front end risk data structure.
         let formattedRisks = retrievedRisks.map((risk) => {
             return {
                 ...risk,
@@ -40,17 +38,17 @@ function RiskRegister({selectedAsset}) {
             };
         });
 
-        // updates react state with risks from backend
+        // Updates react state with risks from backend.
         setRisks(formattedRisks);
 
     }
 
-    // UNIT 2 CODE - Get Assets from backend:
+    // UNIT 2 CODE - Get Assets from backend.
     async function getAssets() {
         let response = await fetch ('http://localhost:8080/assets');
         let retreivedAssets = await response.json();
 
-        // updates react state with assets from backend
+        // Updates react state with assets from backend.
         setAssets(retreivedAssets);
 
     }
@@ -58,60 +56,57 @@ function RiskRegister({selectedAsset}) {
     // UNIT 2 CODE - Identifies an existing asset or creaets a new one.
     async function getOrCreateAsset(assetName) {
 
-        // UNIT 2 CODE - compares the asset entered to available assetes, if different, new asset name is returned.
+        // UNIT 2 CODE - Compares the asset entered to available assetes, if different, new asset name is returned.
         for (let asset of assets) {
             if(asset.assetName.toLowerCase() === assetName.toLowerCase()) {
                 return asset;
             }
 
-
         }
 
-        // UNIT 2 CODE - assigns new assetName to newAsset variable
+        // UNIT 2 CODE - Assigns new assetName to newAsset variable.
         const newAsset = {assetName: assetName};
 
-        // UNIT 2 CODE - sends it to the backend
+        // UNIT 2 CODE - Sends it to the backend.
         let response = await fetch('http://localhost:8080/assets', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newAsset)
         });
 
-        // UNIT 2 CODE - was it received by the backend?
+        // UNIT 2 CODE - Was it received by the backend?
         if (!response.ok) {
             return null;
         }
 
-        // UNIT 2 CODE - if so, assign it to savedAsset
+        // UNIT 2 CODE - If so, assign it to savedAsset.
         let savedAsset = await response.json();
 
-        // UNIT 2 CODE - updates the saved assets for future use
+        // UNIT 2 CODE - Updates the saved assets for future use.
         await getAssets();
 
         return savedAsset;    
-
-
     }
     
-    // UNIT 2 CODE - retreives risk and asset records
+    // UNIT 2 CODE - Retreives risk and asset records.
     useEffect(() => {
         getRisks();
         getAssets();
 
     }, []);
 
-    // UNIT 2 CODE - Saves a new risk to the backend:
+    // UNIT 2 CODE - Saves a new risk to the backend.
     async function addRisk(newRisk) {
 
         // UNIT 2 CODE - Identifies or creates the asset associated with the risk.
         let selectedAsset = await getOrCreateAsset(newRisk.asset);
 
-        // UNIT 2 CODE - will not save the asset if the process fails
+        // UNIT 2 CODE - Will not save the asset if the process fails.
         if (selectedAsset === null) {
             return false;
         }
 
-        // UNIT 2 CODE - formats the data for the backend
+        // UNIT 2 CODE - Formats the data for the backend.
         const backendRisk = {
             asset: { assetId: selectedAsset.assetId },
             threat: newRisk.threat,
@@ -122,17 +117,16 @@ function RiskRegister({selectedAsset}) {
             mitigation: newRisk.mitigation,
             status: newRisk.status,
             riskOwner: newRisk.owner
-
         };
 
-        // UNIT 2 CODE - sends the new risk to the backend
+        // UNIT 2 CODE - Sends the new risk to the backend.
         let response = await fetch ('http://localhost:8080/risks', {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(backendRisk)
         });
 
-        // UNIT 2 CODE - validates a succesful save
+        // UNIT 2 CODE - Validates a succesful save.
         if (response.ok) {
             await getRisks();
             return true;
@@ -141,10 +135,10 @@ function RiskRegister({selectedAsset}) {
         }
     }
 
-    // UNIT 2 CODE - Deletes an already existing risk in the backend:
+    // UNIT 2 CODE - Deletes an already existing risk in the backend.
     async function deleteRisk(riskId) {
 
-        // clears any previous error messages
+        // Clears any previous error messages.
         setDeleteError("");
 
         try {
@@ -152,7 +146,7 @@ function RiskRegister({selectedAsset}) {
                 method: "DELETE"
             });
 
-            // validates a successful deletion
+            // Validates a successful deletion.
             if (response.ok) {
                 await getRisks();
             } else {
@@ -165,18 +159,18 @@ function RiskRegister({selectedAsset}) {
 
     }
 
-    // UNIT 2 CODE - Updates/edits a risk that already exists in the backend:
+    // UNIT 2 CODE - Updates/edits a risk that already exists in the backend.
     async function editRisk(updatedRisk){
 
-        // UNIT 2 CODE - updates/edits the asset of an associated risk
+        // UNIT 2 CODE - Updates/edits the asset of an associated risk.
         let selectedAsset = await getOrCreateAsset(updatedRisk.asset.trim());
 
-        // UNIT 2 CODE - will not save the asset if the process fails
+        // UNIT 2 CODE - Will not save the asset if the process fails.
         if (selectedAsset === null) {
         return false;
         }
 
-        // UNIT 2 CODE - formats the data for the backend
+        // UNIT 2 CODE - Formats the data for the backend.
         const backendRisk = {
             riskId: updatedRisk.riskId,
             asset: { assetId: selectedAsset.assetId },
@@ -188,17 +182,16 @@ function RiskRegister({selectedAsset}) {
             mitigation: updatedRisk.mitigation,
             status: updatedRisk.status,
             riskOwner: updatedRisk.owner
-
         };
 
-        // UNIT 2 CODE - sends the updated risk to the backend
+        // UNIT 2 CODE - Sends the updated risk to the backend.
         let response = await fetch(`http://localhost:8080/risks/${updatedRisk.riskId}`, {
             method: "PUT",
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(backendRisk)
         });
 
-        // UNIT 2 CODE - validates a succesful save
+        // UNIT 2 CODE - Validates a succesful save.        
         if (response.ok) {
             await getRisks();
             return true;
@@ -210,13 +203,12 @@ function RiskRegister({selectedAsset}) {
     // Updates severityFilter to user selection.
     function handleSeverityFilterChange(event) {
         setSeverityFilter(event.target.value);
-
     }
 
     // Initializes filteredRisks variable to all risks in the risks array.
     let filteredRisks = risks;
 
-    // UNIT 2 CODE - filters risks using backend calculated severity score
+    // UNIT 2 CODE - Filters risks using backend calculated severity score.
     if(severityFilter !== "All") {
 
         filteredRisks = filteredRisks.filter((risk) => {
@@ -244,7 +236,6 @@ function RiskRegister({selectedAsset}) {
         filteredRisks = filteredRisks.filter((risk) => {
             // For every risk, compare the status to the user selected status and return true or false.
             return risk.status === statusFilter;
-
         });
 
     }
@@ -255,12 +246,9 @@ function RiskRegister({selectedAsset}) {
         filteredRisks = filteredRisks.filter((risk) => {
             // For every asset, compare the asset to the user selected asset and return true or false.
             return risk.asset === assetFilter;
-
         });
 
     }
-
-    
 
     // Parent that passes/returns data to:
     // RiskForm, RiskList, & RiskSummary child components.
@@ -271,10 +259,10 @@ function RiskRegister({selectedAsset}) {
 
             <h1 className="risk-reg-heading">Risk Register</h1>
 
-            {/* UNIT 2 CODE - two-column layout */}
+            {/* UNIT 2 CODE - Two-column layout. */}
             <div className="risk-register-layout">
 
-                {/* UNIT 2 CODE - Left column: risk input form */}
+                {/* UNIT 2 CODE - Left column: risk input form. */}
                 <div className="risk-form-column">
 
                     <RiskForm
@@ -349,7 +337,7 @@ function RiskRegister({selectedAsset}) {
 
                     </label>
 
-                    {/* UNIT 2 CODE - displays risk deletion errors */}
+                    {/* UNIT 2 CODE - Displays risk deletion errors. */}
                     {deleteError && <p>{deleteError}</p>}
 
                     {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
@@ -360,15 +348,11 @@ function RiskRegister({selectedAsset}) {
 
             </div>
 
-
         </section>
-
 
     );
 
-
 }
-
 
 // Exporting RiskRegister
 export default RiskRegister;

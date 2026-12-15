@@ -7,7 +7,7 @@ import Home from './Main View Pages/Home/Home.jsx';
 import RiskRegister from './Main View Pages/RiskRegister/RiskRegister.jsx';
 import './App.css'
 
-// Parent Component - passes/returns data to child components 
+// Parent Component - passes/returns data to child components.
 function App() {
 
   // UNIT 2 CODE - Stores the asset so it can be shared.
@@ -23,15 +23,14 @@ function App() {
 
         {/* Routes for React Router*/}
         <Routes>
-          {/* UNIT 2 CODE - passes the selected asset and setter to Home */}
+          {/* UNIT 2 CODE - Passes the selected asset and setter to Home. */}
           <Route path="/" element={<Home selectedAsset={selectedAsset} setSelectedAsset={setSelectedAsset} />} />
-          {/* UNIT 2 CODE - passes the selected asset to RiskRegister */}
+          {/* UNIT 2 CODE - Passes the selected asset to RiskRegister. */}
           <Route path="/riskregister" element={<RiskRegister selectedAsset={selectedAsset} />} />
-          
+
           <Route path="/about" element={<About />} />
 
         </Routes>
-
 
       </main>
 

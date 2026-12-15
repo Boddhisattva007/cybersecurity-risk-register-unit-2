@@ -5,7 +5,7 @@ import AssetDropdown from "../AssetDropdown/AssetDropdown.jsx";
 // RiskForm Function
 function RiskForm({ addRisk, assets, selectedAsset }){
 
-    // formData variable that stores the users input for a new risk object.
+    // FormData variable that stores the users input for a new risk object.
     const [formData, setFormData] = useState({
         asset: selectedAsset,
         threat: "",
@@ -16,10 +16,9 @@ function RiskForm({ addRisk, assets, selectedAsset }){
         mitigation: "",
         status: "Open",
         owner: ""
-
     })
 
-    // formError variable assigned to store form validation errors.
+    // FormError variable assigned to store form validation errors.
     const [formError, setFormError] = useState("");
 
     // UNIT 2 CODE - Stores the name of an asset as defined by the user.
@@ -31,25 +30,22 @@ function RiskForm({ addRisk, assets, selectedAsset }){
         // Gets the name and value from the form field with the information entered by the user.
         const { name, value } = event.target;
 
-        //Sets the formData with the updated key/value pair entered by the user.
+        // Sets the formData with the updated key/value pair entered by the user.
         setFormData({ ...formData, [name]: value});
-
-
     }
 
     // UNIT 2 CODE - Updates the asset name to the one the user typed in.
     function handleCustomAssetChange(event) {
         setCustomAsset(event.target.value);
-
     }
 
-    // UNIT 2 CODE - Creates and submits a new risk to the backend
+    // UNIT 2 CODE - Creates and submits a new risk to the backend.
     async function handleSubmit(event) {
 
         // Prevents a refresh of the browswer when submit button is pushed.
         event.preventDefault();
 
-        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries
+        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries.
         if (
             formData.asset === "" ||
             formData.asset === "Other" && customAsset.trim() === "" ||
@@ -68,12 +64,11 @@ function RiskForm({ addRisk, assets, selectedAsset }){
         // Clears Error message.
         setFormError("");
 
-        // Unit 2 CODE - if statement to determine if a pre existing or custom asset name should be used. 
+        // Unit 2 CODE - If statement to determine if a pre existing or custom asset name should be used. 
         let assetName = formData.asset;
         if (formData.asset === "Other") {
             assetName = customAsset.trim();
         }
-
 
         // UNIT 2 CODE - Creates a backend risk object.
         const newRisk = {
@@ -86,13 +81,12 @@ function RiskForm({ addRisk, assets, selectedAsset }){
             mitigation: formData.mitigation,
             status: formData.status,
             owner: formData.owner,
-
         };
 
-        // UNIT 2 CODE - Saves the risk to the backend and awaits it's response
+        // UNIT 2 CODE - Saves the risk to the backend and awaits it's response.
         let successfulSave = await addRisk(newRisk);
 
-        // UNIT 2 CODE - if unsuccessful, throws error message
+        // UNIT 2 CODE - If unsuccessful, throws error message.
         if(!successfulSave) {
             setFormError("ERROR: Unable to save risk.");
             return;
@@ -113,8 +107,6 @@ function RiskForm({ addRisk, assets, selectedAsset }){
 
         // UNIT 2 CODE - Clears the custom asset input.
         setCustomAsset("");
-
-
     }
 
     return(
@@ -279,7 +271,6 @@ function RiskForm({ addRisk, assets, selectedAsset }){
             </form>
 
         </section>
-
 
     );
 }

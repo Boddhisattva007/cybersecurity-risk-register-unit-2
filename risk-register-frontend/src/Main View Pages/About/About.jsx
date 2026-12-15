@@ -21,7 +21,6 @@ function About() {
 
             <h2 className="risk-severity-heading">Risk Severity</h2>
 
-
             <table>
 
                 <thead>
@@ -60,7 +59,6 @@ function About() {
 
 
             </table>
-
 
             <h2 className="app-feat-heading">Application Features</h2>
 

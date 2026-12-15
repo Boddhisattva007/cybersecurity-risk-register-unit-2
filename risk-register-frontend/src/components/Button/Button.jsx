@@ -13,7 +13,5 @@ function Button({ type, buttonText, onClick }) {
 
 }
 
-
-
 // Exporting Button
 export default Button;

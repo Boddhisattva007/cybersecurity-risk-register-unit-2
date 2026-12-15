@@ -3,12 +3,12 @@ import SummaryCard from "../SummaryCard/SummaryCard.jsx";
 //Risk Summary Function
 function RiskSummary({ riskSummary }) {
 
-    // UNIT 2 CODE - retrieves risk totals from backend
+    // UNIT 2 CODE - Retrieves risk totals from backend.
     const totalRisks = riskSummary.totalRisks;
     const openRisks = riskSummary.openRisks;
     const closedRisks = riskSummary.closedRisks;
 
-    // UNIT 2 CODE - retrieves risk severity totals from backend
+    // UNIT 2 CODE - Retrieves risk severity totals from backend.
     const lowRisks = riskSummary.lowRisks;
     const moderateRisks = riskSummary.moderateRisks;
     const highRisks = riskSummary.highRisks;

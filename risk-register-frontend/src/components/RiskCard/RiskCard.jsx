@@ -10,7 +10,7 @@ function RiskCard({ risk, deleteRisk, editRisk }){
     // Variable that holds blank field validation errors for the risk form.
     const [editFormError, setEditFormError] = useState("");
 
-    // UNIT 2 CODE - Variables assigned to riskScoreCalculation and the riskScoreSeverity retrieved from the backend
+    // UNIT 2 CODE - Variables assigned to riskScoreCalculation and the riskScoreSeverity retrieved from the backend.
     const riskScore = risk.riskScore;
     const severity = risk.severity;
 
@@ -25,7 +25,6 @@ function RiskCard({ risk, deleteRisk, editRisk }){
         mitigation: risk.mitigation,
         status: risk.status,
         owner: risk.owner
-
     });
 
     // Delete risk handler function.
@@ -38,7 +37,6 @@ function RiskCard({ risk, deleteRisk, editRisk }){
         setIsEditing(true);
     }
 
-
     // Input handler function that updaes the values of the formData object when a user enters edits risk information.
     function handleEditChange(event) {
 
@@ -47,7 +45,6 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
         // Sets the editedFormData with the changes made by the user.
         setEditedFormData({...editedFormData, [name]: value});
-
     }
 
     // Handler function that creates an updated risk object and allows the user to either "save" or "cancel" their edits.
@@ -55,7 +52,7 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
         event.preventDefault()
 
-        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries
+        // UNIT 2 CODE - Input validation checking that all form fields have been entered with no whitespace only entries.
         if (
             editedFormData.asset.trim() === "" ||
             editedFormData.threat.trim() === "" ||
@@ -63,7 +60,7 @@ function RiskCard({ risk, deleteRisk, editRisk }){
             editedFormData.description.trim() === "" ||
             editedFormData.likelihood === "" ||
             editedFormData.impact === "" ||
-            editedFormData.mitigatio.trim() === "" ||
+            editedFormData.mitigation.trim() === "" ||
             editedFormData.status === "" ||
             editedFormData.owner.trim() === ""
         ){
@@ -103,15 +100,12 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
         // Sets isEditing back to false if update was successful.
         setIsEditing(false);
-
-
     }
 
     // Hanlder function that allows the user to cancel their edits and keeps original formData.
     function handleCancelEdit(event) {
 
         setEditedFormData({
-
             asset: risk.asset,
             threat: risk.threat,
             vulnerability: risk.vulnerability,
@@ -121,7 +115,6 @@ function RiskCard({ risk, deleteRisk, editRisk }){
             mitigation: risk.mitigation,
             status: risk.status,
             owner: risk.owner
-
         });
 
         // If "Cancel" button is clicked, this resets the editFormError message back to an empty string.
@@ -129,11 +122,9 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
         // Sets isEditing back to false.
         setIsEditing(false);
-
     }
 
     return(
-        
 
         <section className="risk-card">
 
@@ -343,7 +334,6 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
 
         </section>
-
 
     );
 
