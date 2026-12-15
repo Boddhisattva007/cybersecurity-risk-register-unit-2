@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Button from "../../components/Button/Button.jsx";
+import AssetDropdown from "../AssetDropdown/AssetDropdown.jsx";
 
 // RiskForm Function
 function RiskForm({ addRisk, assets, selectedAsset }){
@@ -133,27 +134,11 @@ function RiskForm({ addRisk, assets, selectedAsset }){
                 <label>
                     Asset:
                     <br />
-                    <select
-                    name="asset"
-                    value={formData.asset}
-                    onChange={handleChange}
-                    > 
-
-                    {/* UNIT 2 CODE - Default value. */}
-                    <option value="">Select an Asset</option>
-
-                    {/* UNIT 2 CODE - Displays asset records. */}
-                    {assets.map((asset) => (
-                        <option 
-                        key={asset.assetId}
-                        value={asset.assetName}
-                        >{asset.assetName}</option>
-                    ))}
-
-                    {/* UNIT 2 CODE - User option to add their own. */}
-                    <option value="Other">-- Other --</option>
-
-                    </select>
+                    <AssetDropdown
+                        assets={assets}
+                        value={formData.asset}
+                        onChange={handleChange}
+                    />
 
                     {/* UNIT 2 CODE - Switches to text input when user selects Other. */}
                     {formData.asset === "Other" && (

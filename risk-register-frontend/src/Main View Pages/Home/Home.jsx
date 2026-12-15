@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import RiskSummary from "../../components/RiskSummary/RiskSummary.jsx";
+import AssetDropdown from "../../components/AssetDropdown/AssetDropdown.jsx";
 
 // Home Page Function
 function Home({selectedAsset, setSelectedAsset}) {
@@ -64,17 +65,11 @@ function Home({selectedAsset, setSelectedAsset}) {
                 {/* UNIT 2 CODE - Asset Name Dropdown Menu */}
                 <label>
 
-                    <select value={selectedAsset} onChange={handleAssetChange}>
-
-                        <option value="">Select an Asset</option>
-
-                        {assets.map((asset) => (
-                            <option key={asset.assetId} value={asset.assetName}>{asset.assetName}</option>
-                        ))}
-
-                        <option value="Other">-- Other --</option>
-
-                    </select>
+                    <AssetDropdown
+                        assets={assets}
+                        value={selectedAsset}
+                        onChange={handleAssetChange}
+                    />
                 </label>
 
                 <br />
