@@ -48,14 +48,50 @@ function RiskSummary({ risks }) {
 
             <h2 className="risk-sum">Risk Summary</h2>
 
-            <p>Total Risks: {totalRisks}</p>
-            <p>Open Risks: {openRisks}</p>
-            <p>Closed Risks: {closedRisks}</p>
+            {/* UNIT 2 CODE - Risk severity summary cards. */}
+            <div className="risk-severity-summary">
 
-            <p>Low Risks: {lowRisks}</p>
-            <p>Moderate Risks: {moderateRisks}</p>
-            <p>High Risks: {highRisks}</p>
-            <p>Critical Risks: {criticalRisks}</p>
+                <div className="summary-card">
+                    <p>Low Risks</p>
+                    <h2>{lowRisks}</h2>
+                </div>
+
+                <div className="summary-card">
+                    <p>Moderate Risks</p>
+                    <h2>{moderateRisks}</h2>
+                </div>
+
+                <div className="summary-card">
+                    <p>High Risks</p>
+                    <h2>{highRisks}</h2>
+                </div>
+
+                <div className="summary-card">
+                    <p>Critical Risks</p>
+                    <h2>{criticalRisks}</h2>
+                </div>
+
+            </div>
+
+            {/* UNIT 2 CODE - Risk status summary cards. */}
+            <div className="risk-status-summary">
+
+                <div className="summary-card">
+                    <p>Total Risks</p>
+                    <h2>{totalRisks}</h2>
+                </div>
+
+                <div className="summary-card">
+                    <p>Open Risks</p>
+                    <h2>{openRisks}</h2>
+                </div>
+
+                <div className="summary-card">
+                    <p>Closed Risks</p>
+                    <h2>{closedRisks}</h2>
+                </div>
+
+        </div>
 
         </section>
 

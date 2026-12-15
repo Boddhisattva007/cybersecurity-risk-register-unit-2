@@ -6,7 +6,7 @@ import RiskList from "../../components/RiskList/RiskList.jsx";
 
 
 // Risk Register Function
-function RiskRegister() {
+function RiskRegister({selectedAsset}) {
 
     // UNIT 2 CODE - replaced the mockDataArray with an empty array:
     const [risks, setRisks] = useState([]);
@@ -268,7 +268,7 @@ function RiskRegister() {
             <h1 className="risk-reg-heading">Risk Register</h1>
 
             {/* UNIT 2 CODE - Passes the addRisk function, riskNumber, and asset records down to RiskForm.*/}
-            <RiskForm addRisk={addRisk} assets={assets}/>
+            <RiskForm addRisk={addRisk} assets={assets} selectedAsset={selectedAsset}/>
 
             <h2 className="filter-risks-heading">Filter Risks</h2>
 

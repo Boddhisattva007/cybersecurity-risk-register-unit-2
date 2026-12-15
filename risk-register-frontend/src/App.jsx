@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Routes, Route } from 'react-router';
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
@@ -8,6 +9,9 @@ import './App.css'
 
 // Parent Component - passes/returns data to child components 
 function App() {
+
+  // UNIT 2 CODE - Stores the asset so it can be shared.
+  const [selectedAsset, setSelectedAsset] = useState("");
 
   return (
 

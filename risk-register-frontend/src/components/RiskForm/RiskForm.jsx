@@ -2,11 +2,11 @@ import { useState } from "react";
 import Button from "../../components/Button/Button.jsx";
 
 // RiskForm Function
-function RiskForm({ addRisk, assets }){
+function RiskForm({ addRisk, assets, selectedAsset }){
 
     // formData variable that stores the users input for a new risk object.
     const [formData, setFormData] = useState({
-        asset: "",
+        asset: selectedAsset,
         threat: "",
         vulnerability: "",
         description: "",
@@ -140,7 +140,7 @@ function RiskForm({ addRisk, assets }){
                     > 
 
                     {/* UNIT 2 CODE - Default value. */}
-                    <option value="">-- Select an Asset --</option>
+                    <option value="">Select an Asset</option>
 
                     {/* UNIT 2 CODE - Displays asset records. */}
                     {assets.map((asset) => (
@@ -151,7 +151,7 @@ function RiskForm({ addRisk, assets }){
                     ))}
 
                     {/* UNIT 2 CODE - User option to add their own. */}
-                    <option value="Other">Other</option>
+                    <option value="Other">-- Other --</option>
 
                     </select>
 
