@@ -1,5 +1,4 @@
 import { useState } from "react";
-import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
 import Button from "../../components/Button/Button.jsx";
 
 //Risk Card function
@@ -11,9 +10,9 @@ function RiskCard({ risk, deleteRisk, editRisk }){
     // Variable that holds blank field validation errors for the risk form.
     const [editFormError, setEditFormError] = useState("");
 
-    // Variables assigned to riskScoreCalculation and the riskScoreSeverity
-    const riskScore = riskScoreCalculation(risk.likelihood, risk.impact);
-    const severity = riskScoreSeverity(riskScore);
+    // UNIT 2 CODE - Variables assigned to riskScoreCalculation and the riskScoreSeverity retrieved from the backend
+    const riskScore = risk.riskScore;
+    const severity = risk.severity;
 
     // Variable that stores the field information while editing.
     const [editedFormData, setEditedFormData] = useState({
