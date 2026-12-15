@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import {riskScoreCalculation, riskScoreSeverity} from "../../utilities/riskCalculations.js";
 import RiskForm from "../../components/RiskForm/RiskForm.jsx";
 import RiskList from "../../components/RiskList/RiskList.jsx";
-import RiskSummary from "../../components/RiskSummary/RiskSummary.jsx";
+// import RiskSummary from "../../components/RiskSummary/RiskSummary.jsx";
 
 
 // Risk Register Function
@@ -331,7 +331,7 @@ function RiskRegister() {
             <RiskList risks={filteredRisks} deleteRisk={(deleteRisk)} editRisk={editRisk} /> 
 
 
-            <RiskSummary risks={risks} />
+            {/*<RiskSummary risks={risks} />*/}
 
 
         </section>
