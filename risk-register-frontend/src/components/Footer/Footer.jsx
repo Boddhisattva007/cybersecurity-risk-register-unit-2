@@ -4,7 +4,7 @@ function Footer() {
     return (
 
         <footer>
-            Unit 1 | React Project
+            Unit 2 | Full Stack Cybersecurity Risk Register
         </footer>
     );
 

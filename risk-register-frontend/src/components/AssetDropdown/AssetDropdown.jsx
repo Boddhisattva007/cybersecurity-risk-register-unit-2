@@ -8,6 +8,7 @@ function AssetDropdown({ assets, value, onChange }) {
             aria-label="Asset Name"
             value={value}
             onChange={onChange}
+            
         >
 
             {/*Default option*/}
