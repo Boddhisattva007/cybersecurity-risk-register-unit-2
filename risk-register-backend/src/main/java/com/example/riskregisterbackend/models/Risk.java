@@ -128,4 +128,29 @@ public class Risk {
     public void setRiskOwner(String riskOwner) {
         this.riskOwner = riskOwner;
     }
+
+
+    // Calculates Risk Score
+    public int getRiskScore() {
+
+        return likelihood * impact;
+
+    }
+
+    // Risk Score Severity Calculation
+    public String getSeverity() {
+
+        int riskScore = getRiskScore();
+
+        if (riskScore <= 4) {
+            return "Low";
+        } else if (riskScore <= 9) {
+            return "Moderate";
+        } else if (riskScore <= 16) {
+            return "High";
+        } else {
+            return "Critical";
+        }
+
+    }
 }
