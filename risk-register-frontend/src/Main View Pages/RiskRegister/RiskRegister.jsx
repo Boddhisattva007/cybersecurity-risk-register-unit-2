@@ -248,6 +248,8 @@ function RiskRegister({selectedAsset}) {
 
     }
 
+    
+
     // Parent that passes/returns data to:
     // RiskForm, RiskList, & RiskSummary child components.
     // Also a Child to App.jsx, eturns the Risk Register element.
@@ -257,74 +259,95 @@ function RiskRegister({selectedAsset}) {
 
             <h1 className="risk-reg-heading">Risk Register</h1>
 
-            {/* UNIT 2 CODE - Passes the addRisk function, riskNumber, and asset records down to RiskForm.*/}
-            <RiskForm addRisk={addRisk} assets={assets} selectedAsset={selectedAsset}/>
+            {/* UNIT 2 CODE - two-column layout */}
+            <div className="risk-register-layout">
 
-            <h2 className="filter-risks-heading">Filter Risks</h2>
+                {/* UNIT 2 CODE - Left column: risk input form */}
+                <div className="risk-form-column">
 
-            <label>
-                Filter by Severity:
-                <br />
-                <select
-                value={severityFilter}
-                onChange={handleSeverityFilterChange}
-                >
-                    <option value="All">--</option>
-                    <option value="Low">Low</option>
-                    <option value="Moderate">Moderate</option>
-                    <option value="High">High</option>
-                    <option value="Critical">Critical</option>
+                    <RiskForm
+                    addRisk={addRisk}
+                    assets={assets}
+                    selectedAsset={selectedAsset}
+                    />
 
-                </select>
+                </div>
 
-            </label>
+                {/* UNIT 2 CODE - Right column: filters and saved risks. */}
+                <div className="risk-list-column">
 
-            <br />
-            <br />
+                    <h2 className="filter-risks-heading">Filter Risks</h2>
 
-            <label>
-                Filter by Status:
-                <br />
-                <select
-                value={statusFilter}
-                onChange={handleStatusFilterChange}
-                >
-                    <option value="All">--</option>
-                    <option value="Open">Open</option>
-                    <option value="Closed">Closed</option>
-                </select>
+                    <label>
+                        Filter by Severity:
+                        <br />
+                        <select
+                        value={severityFilter}
+                        onChange={handleSeverityFilterChange}
+                        >
 
-            </label>
+                            <option value="All">--</option>
+                            <option value="Low">Low</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
 
-            <br />
-            <br />
+                        </select>
 
-            <label>
-                Filter by Asset:
-                <br />
-                <select
-                value={assetFilter}
-                onChange={handleAssetFilterChange}
-                >
-                    <option value="All">--</option>
-                    {assets.map((asset) => (
-                        <option key={asset.assetId} value={asset.assetName}>{asset.assetName}</option>
-                    ))}
+                    </label>
 
-                </select>
+                    <br />
+                    <br />
 
+                    <label>
+                        Filter by Status:
+                        <br />
+                        <select
+                        value={statusFilter}
+                        onChange={handleStatusFilterChange}
+                        >
 
-            </label>
+                            <option value="All">--</option>
+                            <option value="Open">Open</option>
+                            <option value="Closed">Closed</option>
 
-            {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
-            Also passes the deleteRisk and editRisk functions down as props. */}
-            <RiskList risks={filteredRisks} deleteRisk={(deleteRisk)} editRisk={editRisk} /> 
+                        </select>
 
+                    </label>
 
-            {/*<RiskSummary risks={risks} />*/}
+                    <br />
+                    <br />
+
+                    <label>
+                        Filter by Asset:
+                        <br />
+                        <select
+                        value={assetFilter}
+                        onChange={handleAssetFilterChange}
+                        >
+                            <option value="All">--</option>
+
+                            {assets.map((asset) => (
+
+                                <option key={asset.assetId} value={asset.assetName}>{asset.assetName}</option>
+
+                            ))}
+
+                        </select>
+
+                    </label>
+
+                    {/* Passes retrieved and filtered risk data down to the RiskList Child Component.
+                    Also passes the deleteRisk and editRisk functions down as props. */}
+                    <RiskList risks={filteredRisks} deleteRisk={deleteRisk} editRisk={editRisk}/>
+
+                </div>
+
+            </div>
 
 
         </section>
+
 
     );
 

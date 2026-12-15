@@ -68,9 +68,17 @@ main {
 /* Section Borders */
 
 .risk-reg-heading {
-  width: 100%;
-  max-width: 600px;
+  width: calc(50% - 15px);
+  max-width: 500px;
   margin-right: auto;
+  padding-bottom: 8px;
+  /* border-bottom: 4px solid #000000; */
+
+}
+
+.risk-form-column h2 {
+  width: 100%;
+  max-width: 500px;
   padding-bottom: 8px;
   border-bottom: 4px solid #000000;
 }
@@ -352,7 +360,52 @@ footer {
   color: #000000;
   font-weight: bold;
 
-  
+
+}
+
+/* UNIT 2 - Risk Register Layout */
+
+.risk-register-layout {
+  display: flex;
+  gap: 30px;
+
+
+}
+
+.risk-form-column {
+  width: 50%;
+}
+
+.risk-list-column {
+  width: 50%;
+}
+
+/* UNIT 2 - Mobile Risk Register Layout */
+
+@media (max-width: 800px) {
+
+  .risk-reg-heading {
+
+    width: 100%;
+
+  }
+
+  .risk-register-layout {
+
+    flex-direction: column;
+
+  }
+
+  .risk-form-column {
+    width: 100%;
+
+  }
+
+  .risk-list-column {
+    width: 100%;
+
+  }
+
 }
 
 /* Mobile */
