@@ -4,6 +4,7 @@ import com.example.riskregisterbackend.models.Risk;
 import com.example.riskregisterbackend.repositories.RiskRepository;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.HashMap;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173") // Note: Necessary to resolve CORS error and allows for cross-origin requests from the local React development server.
@@ -29,6 +30,59 @@ public class RiskController {
     @GetMapping("/risks/{id}")
     public Risk getRisk(@PathVariable int id) {
         return riskRepository.findById(id).orElse(null);
+    }
+
+    // Get risk summary totals:
+    @GetMapping("/risks/summary")
+    public HashMap<String, Integer> getRiskSummary() {
+
+        List<Risk> risks = riskRepository.findAll();
+
+        int totalRisks = risks.size();
+        int openRisks = 0;
+        int closedRisks = 0;
+        int lowRisks = 0;
+        int moderateRisks = 0;
+        int highRisks = 0;
+        int criticalRisks = 0;
+
+        for (Risk risk : risks) {
+
+            // Count risks by status.
+            if ("Open".equals(risk.getStatus())) {
+                openRisks++;
+            } else if ("Closed".equals(risk.getStatus())) {
+                closedRisks++;
+            }
+
+            // Count risks by severity.
+            String severity = risk.getSeverity();
+
+            if (severity.equals("Low")) {
+                lowRisks++;
+            } else if (severity.equals("Moderate")) {
+                moderateRisks++;
+            } else if (severity.equals("High")) {
+                highRisks++;
+            } else if (severity.equals("Critical")) {
+                criticalRisks++;
+            }
+
+        }
+
+        // Store totals in a HashMap.
+        HashMap<String, Integer> summary = new HashMap<>();
+
+        summary.put("totalRisks", totalRisks);
+        summary.put("openRisks", openRisks);
+        summary.put("closedRisks", closedRisks);
+        summary.put("lowRisks", lowRisks);
+        summary.put("moderateRisks", moderateRisks);
+        summary.put("highRisks", highRisks);
+        summary.put("criticalRisks", criticalRisks);
+
+        return summary;
+
     }
 
     // Create risk:
