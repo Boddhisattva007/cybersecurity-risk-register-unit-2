@@ -148,6 +148,7 @@ function RiskForm({ addRisk, assets, selectedAsset }){
                         placeholder="Enter Asset Name"
                         value={customAsset}
                         onChange={handleCustomAssetChange}
+                        autoFocus
                         />
 
                     )}

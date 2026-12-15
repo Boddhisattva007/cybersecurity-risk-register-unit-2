@@ -23,9 +23,11 @@ function App() {
 
         {/* Routes for React Router*/}
         <Routes>
-
-          <Route path="/" element={<Home />} />
-          <Route path="/riskregister" element={<RiskRegister />} />
+          {/* UNIT 2 CODE - passes the selected asset and setter to Home */}
+          <Route path="/" element={<Home selectedAsset={selectedAsset} setSelectedAsset={setSelectedAsset} />} />
+          {/* UNIT 2 CODE - passes the selected asset to RiskRegister */}
+          <Route path="/riskregister" element={<RiskRegister selectedAsset={selectedAsset} />} />
+          
           <Route path="/about" element={<About />} />
 
         </Routes>
