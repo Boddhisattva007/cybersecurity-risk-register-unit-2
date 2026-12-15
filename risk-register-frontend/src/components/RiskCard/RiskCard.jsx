@@ -322,8 +322,13 @@ function RiskCard({ risk, deleteRisk, editRisk }){
 
                     <h4>
                         Risk Score: {riskScore}
+
                         <br />
-                        Risk Severity: {severity}
+
+                        Risk Severity: {" "}
+
+                        <span className={`severity-badge ${severity.toLowerCase()}`}>{severity}</span>
+                        
                     </h4>
 
                     {/* Edit Button */}

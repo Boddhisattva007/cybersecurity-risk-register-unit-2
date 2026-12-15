@@ -343,6 +343,18 @@ footer {
   font-weight: bold;
 }
 
+/* UNIT 2 - Risk Severity Badges */
+
+.severity-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 10px;
+  color: #000000;
+  font-weight: bold;
+
+  
+}
+
 /* Mobile */
 
 @media (max-width: 500px) {
