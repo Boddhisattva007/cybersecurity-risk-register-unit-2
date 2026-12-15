@@ -311,12 +311,36 @@ img {
 
 
 /* Footer */
+
 footer {
   background-color: #000000;
   color: #ffffff;
   text-align: center;
   padding: 15px;
   margin-top: 20px;
+}
+
+/* UNIT 2 - Risk Severity Colors */
+
+.low {
+  background-color: #4bba4e;
+}
+
+.moderate {
+  background-color: #fdd82b;
+}
+
+.high {
+  background-color: #fd9710;
+}
+
+.critical {
+  background-color: #ed3e2b;
+}
+
+.risk-severity-summary .summary-card {
+  color: #000000;
+  font-weight: bold;
 }
 
 /* Mobile */
@@ -342,7 +366,7 @@ footer {
 
   .summary-card {
     flex: 1 1 40%;
-    
+
   }
 
   .get-started select {

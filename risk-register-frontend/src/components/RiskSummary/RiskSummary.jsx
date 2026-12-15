@@ -23,10 +23,10 @@ function RiskSummary({ riskSummary }) {
             {/* UNIT 2 CODE - Risk severity summary cards. */}
             <div className="risk-severity-summary">
 
-                <SummaryCard title="Low Risks" count={lowRisks} />
-                <SummaryCard title="Moderate Risks" count={moderateRisks} />
-                <SummaryCard title="High Risks" count={highRisks} />
-                <SummaryCard title="Critical Risks" count={criticalRisks} />
+                <SummaryCard title="Low Risks" count={lowRisks} severity="low" />
+                <SummaryCard title="Moderate Risks" count={moderateRisks} severity="moderate" />
+                <SummaryCard title="High Risks" count={highRisks} severity="high" />
+                <SummaryCard title="Critical Risks" count={criticalRisks} severity="critical" />
 
             </div>
 
