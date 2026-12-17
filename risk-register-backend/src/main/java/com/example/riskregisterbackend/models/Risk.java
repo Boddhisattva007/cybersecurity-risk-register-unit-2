@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Entity
 public class Risk {
 
-    // fields/columns:
+    // Fields/Columns:
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="risk_id")
@@ -29,10 +29,10 @@ public class Risk {
     @Column(name="risk_owner")
     private String riskOwner;
 
-    // default Risk constructor:
+    // Default Risk Constructor:
     public Risk () {};
 
-    // constructor with parameters:
+    // Constructor With Parameters:
     public Risk(Asset asset, String threat, String vulnerability, String description,
                 int likelihood, int impact, String mitigation, String status, String riskOwner) {
         this.asset = asset;
@@ -130,14 +130,14 @@ public class Risk {
     }
 
 
-    // Calculates Risk Score
+    // Calculates Risk Score:
     public int getRiskScore() {
 
         return likelihood * impact;
 
     }
 
-    // Risk Score Severity Calculation
+    // Risk Score Severity Calculation:
     public String getSeverity() {
 
         int riskScore = getRiskScore();

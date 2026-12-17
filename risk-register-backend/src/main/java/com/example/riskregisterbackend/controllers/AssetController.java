@@ -19,20 +19,20 @@ public class AssetController {
         this.assetRepository = assetRepository;
     }
 
-    // Get all assets:
+    // Get All Assets:
     @GetMapping("/assets")
     public List<Asset> getAssets(){
         return assetRepository.findAll();
     }
 
 
-    // Get asset:
+    // Get Asset:
     @GetMapping("/assets/{id}")
     public Asset getAsset(@PathVariable int id) {
         return assetRepository.findById(id).orElse(null);
     }
 
-    // Post asset:
+    // Post Asset:
     @PostMapping("/assets")
     public Asset createAsset(@RequestBody Asset asset) {
         return assetRepository.save(asset);

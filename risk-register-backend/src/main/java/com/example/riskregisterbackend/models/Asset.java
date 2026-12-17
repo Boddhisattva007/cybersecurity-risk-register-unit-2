@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 @Entity
 public class Asset {
 
-    // fields/columns
+    // Fields/Columns
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     @Column(name="asset_id")
@@ -17,10 +17,10 @@ public class Asset {
     @Column(name="asset_name")
     private String assetName;
 
-    // default asset constructor:
+    // Default Asset Constructor:
     public Asset () {};
 
-    // constructor with parameters:
+    // Constructor With Parameters:
     public Asset (String assetName) {
 
         this.assetName = assetName;

@@ -10,29 +10,29 @@ import java.util.HashMap;
 @CrossOrigin(origins = "http://localhost:5173") // Note: Necessary to resolve CORS error and allows for cross-origin requests from the local React development server.
 public class RiskController {
 
-    // Risk repository:
+    // Risk Repository:
     private final RiskRepository riskRepository;
 
-    // Risk constructor:
+    // Risk Constructor:
     public RiskController(RiskRepository riskRepository) {
 
         this.riskRepository=riskRepository;
     }
 
-    // Get all risks:
+    // Get All Risks:
     @GetMapping("/risks")
     public List<Risk> getRisks(){
         return riskRepository.findAll();
 
     }
 
-    // Get risk:
+    // Get Risk:
     @GetMapping("/risks/{id}")
     public Risk getRisk(@PathVariable int id) {
         return riskRepository.findById(id).orElse(null);
     }
 
-    // Get risk summary totals:
+    // Get Risk Summary Totals:
     @GetMapping("/risks/summary")
     public HashMap<String, Integer> getRiskSummary() {
 
@@ -48,14 +48,14 @@ public class RiskController {
 
         for (Risk risk : risks) {
 
-            // Count risks by status.
+            // Count Risks By Status:
             if ("Open".equals(risk.getStatus())) {
                 openRisks++;
             } else if ("Closed".equals(risk.getStatus())) {
                 closedRisks++;
             }
 
-            // Count risks by severity.
+            // Count Risks By Severity:
             String severity = risk.getSeverity();
 
             if (severity.equals("Low")) {
@@ -70,9 +70,8 @@ public class RiskController {
 
         }
 
-        // Store totals in a HashMap.
+        // Store totals in a HashMap:
         HashMap<String, Integer> summary = new HashMap<>();
-
         summary.put("totalRisks", totalRisks);
         summary.put("openRisks", openRisks);
         summary.put("closedRisks", closedRisks);
@@ -85,24 +84,22 @@ public class RiskController {
 
     }
 
-    // Create risk:
+    // Create Risk:
     @PostMapping("/risks")
     public Risk createRisk(@RequestBody Risk risk) {
-
         return riskRepository.save(risk);
     }
 
-    // Update risk:
+    // Update Risk:
     @PutMapping("/risks/{id}")
     public Risk updateRisk(@PathVariable int id, @RequestBody Risk risk) {
         risk.setRiskId(id);
         return riskRepository.save(risk);
     }
 
-    // Delete risk:
+    // Delete Risk:
     @DeleteMapping("/risks/{id}")
     public void deleteRisk(@PathVariable int id) {
         riskRepository.deleteById(id);
-
     }
 }
